@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   useWorkoutContextMobile,
   useWorkoutLogDetailContextMobile,
@@ -14,8 +13,6 @@ import ConfirmationDialog from '../../../common/feedback/ConfirmationDialog';
 import { deleteWorkoutLog } from '../../../../services/workoutsService'; // replace with updateWorkoutLog service
 
 export default function DeleteLogConfirmationOverlay() {
-  const [isUpdateLogOverlayVisible, setIsUpdateLogOverlayVisible] =
-    useState<boolean>(false);
   // --- UI Hooks ---
   const navigation = useNavigation<any>();
 
@@ -50,10 +47,10 @@ export default function DeleteLogConfirmationOverlay() {
 
   // --- Variables ---
   const workoutLogId = workout.id;
-  // const isDeleteLogOverlayVisible =
-  //   workoutOverlayHandlers.isDeleteLogOverlayVisible;
-  // const setIsDeleteLogOverlayVisible =
-  //   workoutOverlayHandlers.setIsDeleteLogOverlayVisible;
+  const isUpdateLogOverlayVisible =
+    workoutOverlayHandlers.isUpdateLogOverlayVisible;
+  const setIsUpdateLogOverlayVisible =
+    workoutOverlayHandlers.setIsUpdateLogOverlayVisible;
 
   // --- Handlers ---
   const handleUpdateLogPress = async () => {

@@ -59,8 +59,8 @@ describe('UpdateLogConfirmationOverlay', () => {
 
     mockUseWorkoutContextMobile.mockReturnValue({
       mobileOverlayHandlers: {
-        isDeleteLogOverlayVisible: isUpdateOverlayOpened, // replace with correct value
-        setIsDeleteLogOverlayVisible: setIsUpdateLogOverlayVisibleSpy, // replace with correct value
+        isUpdateLogOverlayVisible: isUpdateOverlayOpened,
+        setIsUpdateLogOverlayVisible: setIsUpdateLogOverlayVisibleSpy,
       },
     });
 
@@ -90,10 +90,10 @@ describe('UpdateLogConfirmationOverlay', () => {
     jest.clearAllMocks();
   });
 
-  it.skip('renders when isUpdateLogOverlayVisible is true', () => {
+  it('renders when isUpdateLogOverlayVisible is true', () => {
     render(<UpdateLogConfirmationOverlay />);
 
-    const title = screen.getByText(/Save Changes?/i);
+    const title = screen.getByText(/Save Changes\?/i);
     const message = screen.getByText(
       /Do you want to save the updates to this workout log?/i,
     );
