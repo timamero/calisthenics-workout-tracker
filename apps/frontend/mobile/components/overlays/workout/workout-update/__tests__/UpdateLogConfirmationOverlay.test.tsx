@@ -6,6 +6,7 @@ import {
 } from '../../../../../utils/testUtils';
 
 import { sampleWorkoutLogs } from '@cwt/mocks';
+import { WorkoutLogResponse } from '@cwt/schema/workouts';
 
 import UpdateLogConfirmationOverlay from '../UpdateLogConfirmationOverlay';
 import * as workoutsService from '../../../../../services/workoutsService';
@@ -45,10 +46,12 @@ describe('UpdateLogConfirmationOverlay', () => {
   let isUpdateOverlayOpened = true;
   let setIsUpdateLogOverlayVisibleSpy = jest.fn();
   let setWorkoutSpy = jest.fn();
+  let workoutToSave: WorkoutLogResponse = sampleWorkoutLogs[0];
   let updateWorkoutSpy = jest.fn();
   let session: { access_token: string } | null;
-  let updateWorkoutLogSpy: jest.SpyInstance;
-  let resetWorkoutSpy = jest.fn();
+  // let updateWorkoutLogSpy: jest.SpyInstance;
+  // let resetWorkoutSpy = jest.fn();
+  let setModeSpy = jest.fn();
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -81,7 +84,10 @@ describe('UpdateLogConfirmationOverlay', () => {
 
     // may not need to reset workout
     mockUseWorkoutDraftStore.mockImplementation((selector: any) => {
-      const mockState = { resetWorkout: resetWorkoutSpy };
+      const mockState = {
+        setMode: setModeSpy,
+        workoutToSave: workoutToSave,
+      };
       return typeof selector === 'function' ? selector(mockState) : mockState;
     });
   });
@@ -102,25 +108,24 @@ describe('UpdateLogConfirmationOverlay', () => {
     expect(message).toBeOnTheScreen();
   });
 
-  it.skip('updates the workout, sets detail workout state, and navigates workout detail screen on success', async () => {
-    updateWorkoutLogSpy = jest
-      .spyOn(workoutsService, 'deleteWorkoutLog') // replace with updateWorkoutLog
-      .mockResolvedValueOnce(sampleWorkoutLogs[0]); // fix value
+  it('updates the workout, sets detail workout state, and navigates workout detail screen on success', async () => {
+    const updateWorkoutLogSpy = jest
+      .spyOn(workoutsService, 'updateWorkoutLog')
+      .mockResolvedValueOnce(workoutToSave);
 
     render(<UpdateLogConfirmationOverlay />);
 
-    fireEvent.press(screen.getByText('Save', { exact: true }));
+    fireEvent.press(screen.getByText(/^Save$/i, { exact: true }));
 
     await waitFor(() => {
       expect(updateWorkoutLogSpy).toHaveBeenCalledWith(
         'test-token',
-        JSON.stringify({ id: sampleWorkoutLogs[0].id }),
+        JSON.stringify(sampleWorkoutLogs[0]),
       );
-      expect(updateWorkoutSpy).toHaveBeenCalledWith(sampleWorkoutLogs[0].id); // fix
-      expect(setWorkoutSpy).toHaveBeenCalledWith(null);
-      expect(resetWorkoutSpy).toHaveBeenCalled(); // remove?
-      // add test to for workout log detail state
-      expect(mockReplace).toHaveBeenCalledWith('App', { screen: 'History' }); // fix
+      expect(updateWorkoutSpy).toHaveBeenCalledWith(sampleWorkoutLogs[0]);
+      expect(setWorkoutSpy).toHaveBeenCalledWith(workoutToSave);
+      expect(setModeSpy).toHaveBeenCalledWith('read');
+      expect(mockReplace).toHaveBeenCalledWith('WorkoutDetail');
     });
   });
 
@@ -129,7 +134,7 @@ describe('UpdateLogConfirmationOverlay', () => {
       .spyOn(console, 'error')
       .mockImplementation(() => {});
 
-    updateWorkoutLogSpy = jest
+    const updateWorkoutLogSpy = jest
       .spyOn(workoutsService, 'deleteWorkoutLog') // fix
       .mockRejectedValueOnce(new Error('Update log failed'));
 
@@ -150,7 +155,6 @@ describe('UpdateLogConfirmationOverlay', () => {
 
     expect(updateWorkoutSpy).not.toHaveBeenCalled();
     expect(setWorkoutSpy).not.toHaveBeenCalled();
-    expect(resetWorkoutSpy).not.toHaveBeenCalled(); // remove?
     // test that workout log detail state was not set
     expect(mockReplace).not.toHaveBeenCalled();
   });
@@ -161,7 +165,7 @@ describe('UpdateLogConfirmationOverlay', () => {
       .spyOn(console, 'error')
       .mockImplementation(() => {});
 
-    updateWorkoutLogSpy = jest.spyOn(workoutsService, 'deleteWorkoutLog'); // fix
+    const updateWorkoutLogSpy = jest.spyOn(workoutsService, 'deleteWorkoutLog'); // fix
 
     render(<UpdateLogConfirmationOverlay />);
 
@@ -174,7 +178,6 @@ describe('UpdateLogConfirmationOverlay', () => {
     expect(updateWorkoutLogSpy).not.toHaveBeenCalled();
     expect(updateWorkoutSpy).not.toHaveBeenCalled();
     expect(setWorkoutSpy).not.toHaveBeenCalled();
-    expect(resetWorkoutSpy).not.toHaveBeenCalled(); // remove?
     // test that workout log detail state was not set
     expect(mockReplace).not.toHaveBeenCalled();
   });

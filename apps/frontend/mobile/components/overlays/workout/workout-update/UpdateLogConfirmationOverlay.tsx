@@ -8,9 +8,10 @@ import {
   useWorkoutDraftStore,
 } from '@cwt/state/stores';
 import { useNavigation } from '@react-navigation/native';
+import { WorkoutLogResponse } from '@cwt/schema/workouts';
 
 import ConfirmationDialog from '../../../common/feedback/ConfirmationDialog';
-import { deleteWorkoutLog } from '../../../../services/workoutsService'; // replace with updateWorkoutLog service
+import { updateWorkoutLog } from '../../../../services/workoutsService';
 
 export default function DeleteLogConfirmationOverlay() {
   // --- UI Hooks ---
@@ -18,17 +19,21 @@ export default function DeleteLogConfirmationOverlay() {
 
   // --- State Management ---
   const supabaseSession = useAuthStore((state) => state.session);
-  const deleteWorkout = useWorkoutLibraryStore((state) => state.deleteWorkout); // replace with updateWorkout action
-  const resetWorkout = useWorkoutDraftStore((state) => state.resetWorkout);
+  const updateWorkout = useWorkoutLibraryStore((state) => state.updateWorkout);
+  const workoutToSave = useWorkoutDraftStore(
+    (state) => state.workoutToSave,
+  ) as WorkoutLogResponse;
+  const setMode = useWorkoutDraftStore((state) => state.setMode);
 
   // --- Context ---
-  const workout = useWorkoutLogDetailContextMobile().workout;
+  const workoutLogDetail = useWorkoutLogDetailContextMobile().workout;
+  // const workout = useWorkoutLogDetailContextMobile().workout;
   const workoutOverlayHandlers =
     useWorkoutContextMobile().mobileOverlayHandlers;
   const setDetailWorkout = useWorkoutLogDetailContextMobile().setWorkout;
 
   // --- Error Handling ---
-  if (!workout) {
+  if (!workoutLogDetail) {
     console.error('Error: Workout log not found');
     return null;
   }
@@ -46,7 +51,7 @@ export default function DeleteLogConfirmationOverlay() {
   }
 
   // --- Variables ---
-  const workoutLogId = workout.id;
+  const workoutLogId = workoutLogDetail.id;
   const isUpdateLogOverlayVisible =
     workoutOverlayHandlers.isUpdateLogOverlayVisible;
   const setIsUpdateLogOverlayVisible =
@@ -59,15 +64,15 @@ export default function DeleteLogConfirmationOverlay() {
       return;
     }
 
-    const body = JSON.stringify({ id: workoutLogId });
+    const body = JSON.stringify(workoutToSave);
 
     try {
-      const result = await deleteWorkoutLog(supabaseSession.access_token, body); // replace with updateWorkoutLog service
+      const result = await updateWorkoutLog(supabaseSession.access_token, body);
       if (result) {
-        deleteWorkout(workoutLogId); // replace with updateWorkout action
-        setDetailWorkout(null);
-        resetWorkout();
-        navigation.replace('App', { screen: 'History' }); // navigate to workout log detail screen
+        updateWorkout(workoutToSave);
+        setDetailWorkout(workoutToSave);
+        setMode('read');
+        navigation.replace('WorkoutDetail');
       } else {
         console.error(
           'Workout update request failed to delete log with ID: ',
