@@ -158,17 +158,17 @@ describe('UpdateLogConfirmationOverlay', () => {
     expect(mockReplace).not.toHaveBeenCalled();
   });
 
-  it.skip('logs an error and does not call the API when there is no session', async () => {
+  it('logs an error and does not call the API when there is no session', async () => {
     session = null;
     const consoleErrorSpy = jest
       .spyOn(console, 'error')
       .mockImplementation(() => {});
 
-    const updateWorkoutLogSpy = jest.spyOn(workoutsService, 'deleteWorkoutLog'); // fix
+    const updateWorkoutLogSpy = jest.spyOn(workoutsService, 'updateWorkoutLog');
 
     render(<UpdateLogConfirmationOverlay />);
 
-    fireEvent.press(screen.getByText('Save', { exact: true }));
+    fireEvent.press(screen.getByText(/^Save$/, { exact: true }));
 
     await waitFor(() => {
       expect(consoleErrorSpy).toHaveBeenCalledWith('Session not found');
@@ -177,7 +177,6 @@ describe('UpdateLogConfirmationOverlay', () => {
     expect(updateWorkoutLogSpy).not.toHaveBeenCalled();
     expect(updateWorkoutSpy).not.toHaveBeenCalled();
     expect(setWorkoutSpy).not.toHaveBeenCalled();
-    // test that workout log detail state was not set
     expect(mockReplace).not.toHaveBeenCalled();
   });
 });
