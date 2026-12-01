@@ -42,7 +42,6 @@ export default function CancelUpdateLogConfirmationOverlay() {
   }
 
   // --- Variables ---
-  const workoutLogId = workout.id;
   const isCancelUpdateLogOverlayVisible =
     workoutOverlayHandlers.isCancelUpdateLogOverlayVisible;
   const setIsCancelUpdateLogOverlayVisible =
