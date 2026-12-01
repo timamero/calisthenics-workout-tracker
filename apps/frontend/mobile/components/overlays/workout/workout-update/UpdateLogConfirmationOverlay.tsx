@@ -27,7 +27,6 @@ export default function UpdateLogConfirmationOverlay() {
 
   // --- Context ---
   const workoutLogDetail = useWorkoutLogDetailContextMobile().workout;
-  // const workout = useWorkoutLogDetailContextMobile().workout;
   const workoutOverlayHandlers =
     useWorkoutContextMobile().mobileOverlayHandlers;
   const setDetailWorkout = useWorkoutLogDetailContextMobile().setWorkout;
@@ -72,7 +71,7 @@ export default function UpdateLogConfirmationOverlay() {
         updateWorkout(workoutToSave);
         setDetailWorkout(workoutToSave);
         setMode('read');
-        navigation.replace('WorkoutDetail');
+        navigation.replace('WorkoutDetails');
       } else {
         console.error(
           'Workout update request failed to delete log with ID: ',
