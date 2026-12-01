@@ -12,7 +12,6 @@ import UpdateLogConfirmationOverlay from '../UpdateLogConfirmationOverlay';
 import * as workoutsService from '../../../../../services/workoutsService';
 
 // ---- Mocks for React Navigation and Context Hooks --//
-// const mockNavigate = jest.fn();
 const mockReplace = jest.fn();
 const mockUseWorkoutContextMobile = jest.fn();
 const mockUseWorkoutLogDetailContextMobile = jest.fn();
@@ -49,8 +48,6 @@ describe('UpdateLogConfirmationOverlay', () => {
   let workoutToSave: WorkoutLogResponse = sampleWorkoutLogs[0];
   let updateWorkoutSpy = jest.fn();
   let session: { access_token: string } | null;
-  // let updateWorkoutLogSpy: jest.SpyInstance;
-  // let resetWorkoutSpy = jest.fn();
   let setModeSpy = jest.fn();
 
   beforeEach(() => {
@@ -82,7 +79,6 @@ describe('UpdateLogConfirmationOverlay', () => {
       return typeof selector === 'function' ? selector(mockState) : mockState;
     });
 
-    // may not need to reset workout
     mockUseWorkoutDraftStore.mockImplementation((selector: any) => {
       const mockState = {
         setMode: setModeSpy,
