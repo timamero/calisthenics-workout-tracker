@@ -125,7 +125,7 @@ describe('UpdateLogConfirmationOverlay', () => {
       expect(updateWorkoutSpy).toHaveBeenCalledWith(sampleWorkoutLogs[0]);
       expect(setWorkoutSpy).toHaveBeenCalledWith(workoutToSave);
       expect(setModeSpy).toHaveBeenCalledWith('read');
-      expect(mockReplace).toHaveBeenCalledWith('WorkoutDetail');
+      expect(mockReplace).toHaveBeenCalledWith('WorkoutDetails');
     });
   });
 
