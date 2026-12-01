@@ -129,23 +129,23 @@ describe('UpdateLogConfirmationOverlay', () => {
     });
   });
 
-  it.skip('logs an error and does not update state when the API call fails', async () => {
+  it('logs an error and does not update state when the API call fails', async () => {
     const consoleErrorSpy = jest
       .spyOn(console, 'error')
       .mockImplementation(() => {});
 
     const updateWorkoutLogSpy = jest
-      .spyOn(workoutsService, 'deleteWorkoutLog') // fix
+      .spyOn(workoutsService, 'updateWorkoutLog')
       .mockRejectedValueOnce(new Error('Update log failed'));
 
     render(<UpdateLogConfirmationOverlay />);
 
-    fireEvent.press(screen.getByText('Save', { exact: true }));
+    fireEvent.press(screen.getByText(/^Save$/, { exact: true }));
 
     await waitFor(() => {
       expect(updateWorkoutLogSpy).toHaveBeenCalledWith(
         'test-token',
-        JSON.stringify({ id: sampleWorkoutLogs[0].id }), // fix
+        JSON.stringify(sampleWorkoutLogs[0]),
       );
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         'Error updating log:',
@@ -155,7 +155,6 @@ describe('UpdateLogConfirmationOverlay', () => {
 
     expect(updateWorkoutSpy).not.toHaveBeenCalled();
     expect(setWorkoutSpy).not.toHaveBeenCalled();
-    // test that workout log detail state was not set
     expect(mockReplace).not.toHaveBeenCalled();
   });
 
