@@ -203,7 +203,7 @@ const fontConfig = {
       default: 'sans-serif',
     }),
     fontSize: 12,
-    letterSpacing: 0.15,
+    letterSpacing: 0.05,
     lineHeight: 16,
   },
   labelLarge: {
