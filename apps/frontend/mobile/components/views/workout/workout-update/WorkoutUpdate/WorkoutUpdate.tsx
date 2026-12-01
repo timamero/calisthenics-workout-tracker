@@ -1,11 +1,14 @@
-import { useEffect, useContext } from 'react';
+import { useCallback, useEffect, useContext } from 'react';
 import { BackHandler } from 'react-native';
 import { useTheme } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 
-import type { Mode } from '@cwt/schema/workouts';
+import type { Mode, WorkoutLogResponse } from '@cwt/schema/workouts';
 import { useWorkoutDraftStore } from '@cwt/state/stores';
-import { useWorkoutContextMobile } from '@cwt/hooks';
+import {
+  useWorkoutContextMobile,
+  useWorkoutLogDetailContextMobile,
+} from '@cwt/hooks';
 
 import WorkoutDraftContext from '../../../../../contexts/WorkoutDraftContext';
 import type { CustomTheme } from '../../../../../theme';
@@ -16,16 +19,22 @@ export default function WorkoutUpdate() {
   const theme = useTheme() as CustomTheme;
   const navigation = useNavigation<any>();
 
-  const setIsCancelWorkoutDialogVisible =
+  const setIsCancelUpdateLogOverlayVisible =
     useWorkoutContextMobile().mobileOverlayHandlers
-      .setIsCancelWorkoutDialogVisible!;
-  const setIsSaveWorkoutDialogVisible =
+      .setIsCancelUpdateLogOverlayVisible;
+  const setIsUpdateLogOverlayVisible =
     useWorkoutContextMobile().mobileOverlayHandlers
-      .setIsSaveWorkoutDialogVisible!;
+      .setIsUpdateLogOverlayVisible;
+
+  const workoutLogDetail = useWorkoutLogDetailContextMobile()
+    .workout as WorkoutLogResponse;
 
   const workoutDataScrollViewRef =
     useContext(WorkoutDraftContext)?.workoutDataScrollViewRef!;
 
+  const initializeUpdatedWorkoutSave = useWorkoutDraftStore(
+    (state) => state.initializeUpdatedWorkoutToSave,
+  );
   const workoutTitle = useWorkoutDraftStore((state) => state.workoutTitle);
   const setWorkoutTitle = useWorkoutDraftStore(
     (state) => state.setWorkoutTitle,
@@ -33,12 +42,21 @@ export default function WorkoutUpdate() {
 
   const mode = useWorkoutDraftStore((state) => state.mode) as Mode;
 
+  const handleSavePress = useCallback(() => {
+    initializeUpdatedWorkoutSave(workoutLogDetail);
+    setIsUpdateLogOverlayVisible(true);
+  }, [
+    initializeUpdatedWorkoutSave,
+    setIsUpdateLogOverlayVisible,
+    workoutLogDetail,
+  ]);
+
   useEffect(() => {
     navigation.setOptions({
       headerLeft: () => (
         <CustomButton
           mode="text"
-          onPress={() => setIsCancelWorkoutDialogVisible(true)}
+          onPress={() => setIsUpdateLogOverlayVisible(true)}
           style={{
             marginRight: 24,
           }}
@@ -48,11 +66,7 @@ export default function WorkoutUpdate() {
         </CustomButton>
       ),
       headerRight: () => (
-        <CustomButton
-          mode="contained"
-          // onPress={() => setIsSaveWorkoutDialogVisible(true)}
-          onPress={() => console.log('pressed Save')}
-        >
+        <CustomButton mode="contained" onPress={() => handleSavePress()}>
           Save
         </CustomButton>
       ),
@@ -61,13 +75,13 @@ export default function WorkoutUpdate() {
   }, [
     navigation,
     theme.colors.onBackground,
-    setIsCancelWorkoutDialogVisible,
-    setIsSaveWorkoutDialogVisible,
+    setIsCancelUpdateLogOverlayVisible,
+    handleSavePress,
   ]);
 
   useEffect(() => {
     const onBackPress = () => {
-      setIsCancelWorkoutDialogVisible(true);
+      setIsCancelUpdateLogOverlayVisible(true);
       return true;
     };
 
@@ -77,7 +91,7 @@ export default function WorkoutUpdate() {
     );
 
     return () => backHandler.remove();
-  }, [setIsCancelWorkoutDialogVisible]);
+  }, [setIsCancelUpdateLogOverlayVisible]);
 
   return (
     <WorkoutUpdateUI
