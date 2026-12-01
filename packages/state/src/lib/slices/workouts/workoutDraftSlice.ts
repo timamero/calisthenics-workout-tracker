@@ -1808,10 +1808,6 @@ export const createWorkoutDraftSlice: StateCreator<
     }),
   initializeUpdatedWorkoutToSave: (workout) =>
     set((state) => {
-      console.log(
-        'DEBUG: initializeUpdateWorkoutToSave, title: ',
-        state.workoutTitle,
-      );
       state.workoutToSave = {
         ...workout,
         workout_data: { data: state.workoutData },
