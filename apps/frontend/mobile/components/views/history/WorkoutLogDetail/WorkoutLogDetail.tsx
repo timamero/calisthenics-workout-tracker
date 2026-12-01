@@ -132,7 +132,7 @@ export default function WorkoutLogDetail() {
             {workout.description && (
               <View style={styles.detailRow}>
                 <Text variant="bodyMedium" style={global.uppercaseLabel}>
-                  Duration:
+                  Description:
                 </Text>
                 <Text variant="labelLarge" style={styles.detailValue}>
                   {workout.description}
