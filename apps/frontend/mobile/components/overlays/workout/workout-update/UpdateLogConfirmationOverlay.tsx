@@ -13,7 +13,7 @@ import { WorkoutLogResponse } from '@cwt/schema/workouts';
 import ConfirmationDialog from '../../../common/feedback/ConfirmationDialog';
 import { updateWorkoutLog } from '../../../../services/workoutsService';
 
-export default function DeleteLogConfirmationOverlay() {
+export default function UpdateLogConfirmationOverlay() {
   // --- UI Hooks ---
   const navigation = useNavigation<any>();
 
