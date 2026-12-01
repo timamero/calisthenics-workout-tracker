@@ -16,6 +16,8 @@ import type { CustomTheme } from '../../../../../theme';
 import WorkoutData from '../../../../features/workout/WorkoutData';
 import WorkoutOverlays from '../../../../overlays/workout/workout-log/WorkoutOverlays';
 import TextInputWithEdit from '../../../../common/forms/TextInputWithEdit';
+import CancelUpdateLogConfirmationOverlay from '../../../../overlays/workout/workout-update/CancelUpdateLogConfirmationOverlay';
+import UpdateLogConfirmationOverlay from '../../../../overlays/workout/workout-update/UpdateLogConfirmationOverlay';
 
 interface WorkoutUpdateUIProps {
   scrollViewRef: RefObject<ScrollView | null>;
@@ -76,6 +78,8 @@ export default function WorkoutUpdateUI({
       </ImageBackground>
 
       <WorkoutOverlays />
+      <CancelUpdateLogConfirmationOverlay />
+      <UpdateLogConfirmationOverlay />
     </View>
   );
 }
