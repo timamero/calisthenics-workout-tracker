@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate, linkOptions } from '@tanstack/react-router';
 import { Modal, Stack, Group, Button, Title } from '@mantine/core';
 
@@ -13,6 +14,7 @@ import WorkoutData from '../../../features/workout/WorkoutData';
 import WorkoutMetadataItem from '../../../common/data-display/WorkoutMetadataItem';
 import WorkoutLogDetailMenu from './WorkoutLogDetailMenu';
 import DeleteLogConfirmationOverlay from './../DeleteLogConfirmationOverlay';
+import DefaultLoader from '../../../common/feedback/DefaultLoader';
 
 /**
  * WorkoutLogDetailOverlay component displays detailed information about a
@@ -25,6 +27,9 @@ import DeleteLogConfirmationOverlay from './../DeleteLogConfirmationOverlay';
  * ensure that all necessary data is available before rendering the overlay.
  */
 export default function WorkoutLogDetailOverlay() {
+  // --- Local State ---
+  const [isLoaderVisible, setIsLoaderVisible] = useState<boolean>(false);
+
   // --- State Management ---
   const setDetailWorkout = useWorkoutLogDetailContextWeb().setWorkout;
   const resetWorkout = useWorkoutDraftStore((state) => state.resetWorkout);
@@ -90,6 +95,7 @@ export default function WorkoutLogDetailOverlay() {
   };
 
   const handleUpdateClick = () => {
+    setIsLoaderVisible(true);
     setInitialWorkoutUpdateData(workoutLogDetail.workout_data.data);
     setWorkoutTitle(workoutLogDetail.title || '');
     setMode('edit');
@@ -103,54 +109,66 @@ export default function WorkoutLogDetailOverlay() {
       size="xl"
       withCloseButton={false}
     >
-      <Stack align="stretch" w="100%">
-        <Stack mb="lg">
-          <Group justify="space-between">
-            <Button variant="outline" color="dark" onClick={handleCloseModal}>
-              Back to Workouts
-            </Button>
-            <WorkoutLogDetailMenu
-              handleUpdateClick={handleUpdateClick}
-              handleDeleteClick={() => deleteLogOverlayHandler.open()}
-            />
-          </Group>
-          <Group justify="flex-start" mt="sm">
-            <Title
-              order={2}
-              fz={{ base: 'h3', md: 'h2' }}
-              fw={800}
-              lh="xss"
-              lts="var(--mantine-letter-spacing-tight)"
-            >
-              {workoutLogDetail.title}
-            </Title>
-          </Group>
-          <Stack gap="md" justify="flex-start">
-            <WorkoutMetadataItem label="Date" data={date} />
-            {workoutLogDetail.description && (
-              <WorkoutMetadataItem
-                label="Description"
-                data={workoutLogDetail.description}
-              />
-            )}
-            {workoutLogDetail.goal && (
-              <WorkoutMetadataItem
-                label="Workout Goal"
-                data={workoutLogDetail.goal.toLocaleUpperCase()}
-              />
-            )}
-            {duration && (
-              <WorkoutMetadataItem
-                label="Duration (HH:MM:SS)"
-                data={duration}
-              />
-            )}
-          </Stack>
-
-          <WorkoutData />
+      {isLoaderVisible ? (
+        <Stack justify="space-between" mih="80vh">
+          <DefaultLoader />
         </Stack>
-      </Stack>
-      <DeleteLogConfirmationOverlay />
+      ) : (
+        <>
+          <Stack align="stretch" w="100%">
+            <Stack mb="lg">
+              <Group justify="space-between">
+                <Button
+                  variant="outline"
+                  color="dark"
+                  onClick={handleCloseModal}
+                >
+                  Back to Workouts
+                </Button>
+                <WorkoutLogDetailMenu
+                  handleUpdateClick={handleUpdateClick}
+                  handleDeleteClick={() => deleteLogOverlayHandler.open()}
+                />
+              </Group>
+              <Group justify="flex-start" mt="sm">
+                <Title
+                  order={2}
+                  fz={{ base: 'h3', md: 'h2' }}
+                  fw={800}
+                  lh="xss"
+                  lts="var(--mantine-letter-spacing-tight)"
+                >
+                  {workoutLogDetail.title}
+                </Title>
+              </Group>
+              <Stack gap="md" justify="flex-start">
+                <WorkoutMetadataItem label="Date" data={date} />
+                {workoutLogDetail.description && (
+                  <WorkoutMetadataItem
+                    label="Description"
+                    data={workoutLogDetail.description}
+                  />
+                )}
+                {workoutLogDetail.goal && (
+                  <WorkoutMetadataItem
+                    label="Workout Goal"
+                    data={workoutLogDetail.goal.toLocaleUpperCase()}
+                  />
+                )}
+                {duration && (
+                  <WorkoutMetadataItem
+                    label="Duration (HH:MM:SS)"
+                    data={duration}
+                  />
+                )}
+              </Stack>
+
+              <WorkoutData />
+            </Stack>
+          </Stack>
+          <DeleteLogConfirmationOverlay />
+        </>
+      )}
     </Modal>
   );
 }
