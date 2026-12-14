@@ -61,9 +61,6 @@ export default function UpdateLogConfirmationOverlay() {
 
   // --- Handlers ---
   const handleUpdateLogClick = async () => {
-    // initializeUpdatedWorkoutSave(workoutLogDetail);
-    console.log('updating workout with ', workoutToSave);
-
     if (!supabaseSession) {
       console.error('Session not found');
       return;
