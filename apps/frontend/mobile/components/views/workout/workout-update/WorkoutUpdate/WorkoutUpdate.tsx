@@ -77,6 +77,7 @@ export default function WorkoutUpdate() {
     theme.colors.onBackground,
     setIsCancelUpdateLogOverlayVisible,
     handleSavePress,
+    setIsUpdateLogOverlayVisible,
   ]);
 
   useEffect(() => {
