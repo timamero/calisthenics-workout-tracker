@@ -45,7 +45,6 @@ class TestUpdateWorkoutLogUtils:
         )
 
         result = workout_utils.update_workout_log(update_workout_log_request_schema)
-        print("DEBUG:, result: ", result)
 
         assert result is None
 
