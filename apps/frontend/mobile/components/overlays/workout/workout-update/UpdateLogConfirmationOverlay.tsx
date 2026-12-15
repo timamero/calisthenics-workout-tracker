@@ -78,7 +78,7 @@ export default function UpdateLogConfirmationOverlay() {
       } else {
         console.error(
           'Workout update request failed to delete log with ID: ',
-          // workoutLogId,
+          workoutToSave.id,
         );
       }
     } catch (e) {
