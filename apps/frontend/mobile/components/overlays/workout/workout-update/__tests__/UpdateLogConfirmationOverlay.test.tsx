@@ -76,7 +76,7 @@ describe('UpdateLogConfirmationOverlay', () => {
     });
 
     mockUseWorkoutLogDetailContextMobile.mockReturnValue({
-      workout: sampleWorkoutLogs[0],
+      // workout: sampleWorkoutLogs[0],
       setWorkout: setWorkoutSpy,
     });
 
