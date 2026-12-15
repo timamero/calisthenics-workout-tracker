@@ -18,25 +18,13 @@ export default function CancelUpdateLogConfirmationOverlay() {
   const setMode = useWorkoutDraftStore((state) => state.setMode);
 
   // --- Context ---
-  const workout = useWorkoutLogDetailContextMobile().workout;
   const workoutOverlayHandlers =
     useWorkoutContextMobile().mobileOverlayHandlers;
-  const setDetailWorkout = useWorkoutLogDetailContextMobile().setWorkout;
 
   // --- Error Handling ---
-  if (!workout) {
-    console.error('Error: Workout log not found');
-    return null;
-  }
   if (!workoutOverlayHandlers) {
     console.error(
       'Error: useWorkoutContextMobile().mobileOverlayHandlers is null',
-    );
-    return null;
-  }
-  if (!setDetailWorkout) {
-    console.error(
-      'Error: useWorkoutLogDetailContextMobile().setWorkout is null',
     );
     return null;
   }

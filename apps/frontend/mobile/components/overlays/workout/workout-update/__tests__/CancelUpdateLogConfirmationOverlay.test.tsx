@@ -5,14 +5,11 @@ import {
   waitFor,
 } from '../../../../../utils/testUtils';
 
-import { sampleWorkoutLogs } from '@cwt/mocks';
-
 import CancelUpdateLogConfirmationOverlay from '../CancelUpdateLogConfirmationOverlay';
 import * as workoutsService from '../../../../../services/workoutsService';
 
 const mockReplace = jest.fn();
 const mockUseWorkoutContextMobile = jest.fn();
-const mockUseWorkoutLogDetailContextMobile = jest.fn();
 const mockUseWorkoutLibraryStore = jest.fn();
 const mockUseWorkoutDraftStore = jest.fn();
 
@@ -25,8 +22,6 @@ jest.mock('@react-navigation/native', () => ({
 
 jest.mock('@cwt/hooks', () => ({
   useWorkoutContextMobile: () => mockUseWorkoutContextMobile(),
-  useWorkoutLogDetailContextMobile: () =>
-    mockUseWorkoutLogDetailContextMobile(),
 }));
 
 jest.mock('@cwt/state/stores', () => ({
@@ -40,7 +35,6 @@ jest.mock('@cwt/state/stores', () => ({
 describe('CancelUpdateLogConfirmationOverlay', () => {
   let isCancelUpdateLogOverlayVisible = true;
   let setIsCancelUpdateLogOverlayVisibleSpy = jest.fn();
-  let setWorkoutSpy = jest.fn();
   let updateWorkoutSpy = jest.fn();
   let setModeSpy = jest.fn();
   let resetWorkoutUpdateSpy = jest.fn();
@@ -50,7 +44,6 @@ describe('CancelUpdateLogConfirmationOverlay', () => {
 
     isCancelUpdateLogOverlayVisible = true;
     setIsCancelUpdateLogOverlayVisibleSpy = jest.fn();
-    setWorkoutSpy = jest.fn();
     updateWorkoutSpy = jest.fn();
     setModeSpy = jest.fn();
     resetWorkoutUpdateSpy = jest.fn();
@@ -61,11 +54,6 @@ describe('CancelUpdateLogConfirmationOverlay', () => {
         setIsCancelUpdateLogOverlayVisible:
           setIsCancelUpdateLogOverlayVisibleSpy,
       },
-    });
-
-    mockUseWorkoutLogDetailContextMobile.mockReturnValue({
-      workout: sampleWorkoutLogs[0],
-      setWorkout: setWorkoutSpy,
     });
 
     mockUseWorkoutLibraryStore.mockImplementation((selector: any) => {
