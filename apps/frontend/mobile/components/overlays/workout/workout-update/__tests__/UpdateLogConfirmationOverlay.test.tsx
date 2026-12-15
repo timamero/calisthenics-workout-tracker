@@ -7,6 +7,11 @@ import {
 
 import { sampleWorkoutLogs } from '@cwt/mocks';
 import { WorkoutLogResponse } from '@cwt/schema/workouts';
+import type {
+  WorkoutContextType,
+  WorkoutLogDetailContextType,
+} from '@cwt/context';
+import type { WorkoutLibrarySlice, WorkoutDraftSlice } from '@cwt/state/stores';
 
 import UpdateLogConfirmationOverlay from '../UpdateLogConfirmationOverlay';
 import * as workoutsService from '../../../../../services/workoutsService';
@@ -41,21 +46,27 @@ jest.mock('@cwt/state/stores', () => ({
     mockUseWorkoutDraftStore(selector),
 }));
 
-describe('UpdateLogConfirmationOverlay', () => {
-  let isUpdateOverlayOpened = true;
-  let setIsUpdateLogOverlayVisibleSpy = jest.fn();
-  let setWorkoutSpy = jest.fn();
-  let workoutToSave: WorkoutLogResponse = sampleWorkoutLogs[0];
-  let updateWorkoutSpy = jest.fn();
-  let session: { access_token: string } | null;
-  let setModeSpy = jest.fn();
+let isUpdateOverlayOpened: boolean;
+let setIsUpdateLogOverlayVisibleSpy: NonNullable<
+  WorkoutContextType['mobileOverlayHandlers']
+>['setIsUpdateLogOverlayVisible'];
+let setWorkoutSpy: WorkoutLogDetailContextType['setWorkout'];
+let workoutToSave: WorkoutLogResponse;
+let updateWorkoutSpy: WorkoutLibrarySlice['updateWorkout'];
+let session: { access_token: string } | null;
+let setModeSpy: WorkoutDraftSlice['setMode'];
 
+describe('UpdateLogConfirmationOverlay', () => {
   beforeEach(() => {
     jest.clearAllMocks();
 
     isUpdateOverlayOpened = true;
-    session = { access_token: 'test-token' };
+    setIsUpdateLogOverlayVisibleSpy = jest.fn();
+    setWorkoutSpy = jest.fn();
+    workoutToSave = sampleWorkoutLogs[0];
     updateWorkoutSpy = jest.fn();
+    session = { access_token: 'test-token' };
+    setModeSpy = jest.fn();
 
     mockUseWorkoutContextMobile.mockReturnValue({
       mobileOverlayHandlers: {
