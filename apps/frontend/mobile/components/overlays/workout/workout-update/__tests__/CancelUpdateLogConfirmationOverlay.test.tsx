@@ -1,3 +1,6 @@
+import type { WorkoutContextType } from '@cwt/context';
+import type { WorkoutLibrarySlice, WorkoutDraftSlice } from '@cwt/state/stores';
+
 import {
   fireEvent,
   render,
@@ -32,12 +35,20 @@ jest.mock('@cwt/state/stores', () => ({
     mockUseWorkoutDraftStore(selector),
 }));
 
+let isCancelUpdateLogOverlayVisible: boolean;
+let setIsCancelUpdateLogOverlayVisibleSpy: NonNullable<
+  WorkoutContextType['mobileOverlayHandlers']
+>['setIsCancelUpdateLogOverlayVisible'];
+let updateWorkoutSpy: WorkoutLibrarySlice['updateWorkout'];
+let setModeSpy: WorkoutDraftSlice['setMode'];
+let resetWorkoutUpdateSpy: WorkoutDraftSlice['resetWorkoutUpdate'];
+
 describe('CancelUpdateLogConfirmationOverlay', () => {
-  let isCancelUpdateLogOverlayVisible = true;
-  let setIsCancelUpdateLogOverlayVisibleSpy = jest.fn();
-  let updateWorkoutSpy = jest.fn();
-  let setModeSpy = jest.fn();
-  let resetWorkoutUpdateSpy = jest.fn();
+  isCancelUpdateLogOverlayVisible = true;
+  setIsCancelUpdateLogOverlayVisibleSpy = jest.fn();
+  updateWorkoutSpy = jest.fn();
+  setModeSpy = jest.fn();
+  resetWorkoutUpdateSpy = jest.fn();
 
   beforeEach(() => {
     jest.clearAllMocks();
