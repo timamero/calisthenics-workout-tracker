@@ -28,6 +28,17 @@ interface WorkoutUpdateUIProps {
 
 const BOTTOM_APPBAR_HEIGHT = 80;
 
+/**
+ * WorkoutUpdateUI component is the UI representation of the workout update
+ * screen. It includes a scrollable view for workout data, a title input field,
+ * and overlays for confirming updates or cancellations.
+ * It handles keyboard avoidance and safe area insets for a better user
+ * experience on mobile devices.
+ *
+ * @param {WorkoutUpdateUIProps} props - The props for the WorkoutUpdateUI
+ * component.
+ * @returns {JSX.Element} The rendered WorkoutUpdateUI component.
+ */
 export default function WorkoutUpdateUI({
   scrollViewRef,
   workoutTitle,

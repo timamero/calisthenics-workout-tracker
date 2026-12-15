@@ -15,6 +15,11 @@ import type { CustomTheme } from '../../../../../theme';
 import CustomButton from '../../../../common/buttons/CustomButton';
 import WorkoutUpdateUI from './WorkoutUpdateUI';
 
+/**
+ * WorkoutUpdate component is the main component for updating a workout log. It manages
+ * the state and context for the workout update process, including handling navigation,
+ * saving updates, and managing overlays for confirmation dialogs.
+ */
 export default function WorkoutUpdate() {
   const theme = useTheme() as CustomTheme;
   const navigation = useNavigation<any>();

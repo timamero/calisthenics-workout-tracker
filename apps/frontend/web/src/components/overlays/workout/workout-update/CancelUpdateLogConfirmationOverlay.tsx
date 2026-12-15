@@ -8,6 +8,11 @@ import { useWorkoutDraftStore } from '@cwt/state/stores';
 
 import ConfirmationOverlay from '../../../common/feedback/ConfirmationOverlay';
 
+/**
+ * CancelUpdateLogConfirmationOverlay component is a confirmation dialog that appears
+ * when the user attempts to cancel updating a workout log. It handles the cancellation
+ * process and updates the state accordingly.
+ */
 export default function CancelUpdateLogConfirmationOverlay() {
   // --- State Management ---
   const setMode = useWorkoutDraftStore((state) => state.setMode);

@@ -6,10 +6,9 @@ import UpdateLogConfirmationOverlay from '../../../../overlays/workout/workout-u
 import CancelUpdateLogConfirmationOverlay from '../../../../overlays/workout/workout-update/CancelUpdateLogConfirmationOverlay';
 
 /**
- * WorkoutUpdate component is responsible for rendering the workout update interface.
- * It retrieves the current workout mode, title, and title setter from the workout draft store.
- * If the mode is null, it logs an error and returns null.
- * Otherwise, it renders the WorkoutUpdateUI component with the appropriate props and children.
+ * WorkoutUpdate component is the main component for updating a workout log. It manages
+ * the state and context for the workout update process, including handling navigation,
+ * saving updates, and managing overlays for confirmation dialogs.
  */
 export default function WorkoutUpdate() {
   const mode = useWorkoutDraftStore((state) => state.mode);

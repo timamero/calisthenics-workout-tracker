@@ -11,6 +11,15 @@ interface WorkoutUpdateUIProps {
   children: React.ReactNode;
 }
 
+/**
+ * WorkoutUpdateUI component is the UI representation of the workout update
+ * screen. It includes a scrollable view for workout data, a title input field,
+ * and overlays for confirming updates or cancellations.
+ *
+ * @param {WorkoutUpdateUIProps} props - The props for the WorkoutUpdateUI
+ * component.
+ * @returns {JSX.Element} The rendered WorkoutUpdateUI component.
+ */
 export default function WorkoutUpdateUI({
   mode,
   workoutTitle,
