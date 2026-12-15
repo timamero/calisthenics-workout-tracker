@@ -2,10 +2,17 @@ import { useState } from 'react';
 import { Menu, IconButton } from 'react-native-paper';
 
 interface WorkoutLogDetailProps {
+  /** Triggers the flow to edit or update the current workout log. */
   handleUpdatePress: () => void;
+  /** Triggers the flow to delete the current workout log. */
   handleDeletePress: () => void;
 }
 
+/**
+ * Renders a menu with options to update or delete a workout log.
+ *
+ * @param {WorkoutLogDetailProps} props - Component props.
+ */
 export default function WorkoutLogDetailMenu({
   handleUpdatePress,
   handleDeletePress,

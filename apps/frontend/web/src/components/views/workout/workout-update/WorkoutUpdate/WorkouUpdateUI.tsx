@@ -5,20 +5,21 @@ import type { Mode } from '@cwt/schema/workouts';
 import { TextInputWithEdit } from '../../../../common/forms/TextInputWithEdit';
 
 interface WorkoutUpdateUIProps {
+  /** The current mode of the workout update process. */
   mode: Mode;
+  /** The title of the workout being updated. */
   workoutTitle: string;
+  /** Function to update the workout title. */
   setWorkoutTitle: (title: string) => void;
+  /** The children components to be rendered within the WorkoutUpdateUI. */
   children: React.ReactNode;
 }
 
 /**
- * WorkoutUpdateUI component is the UI representation of the workout update
- * screen. It includes a scrollable view for workout data, a title input field,
- * and overlays for confirming updates or cancellations.
+ * Renders the UI for updating a workout log, including the workout title input,
+ * workout data display, and overlays for confirming cancellation or saving updates.
  *
- * @param {WorkoutUpdateUIProps} props - The props for the WorkoutUpdateUI
- * component.
- * @returns {JSX.Element} The rendered WorkoutUpdateUI component.
+ * @param {WorkoutUpdateUIProps} props - Component props.
  */
 export default function WorkoutUpdateUI({
   mode,

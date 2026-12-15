@@ -20,24 +20,23 @@ import CancelUpdateLogConfirmationOverlay from '../../../../overlays/workout/wor
 import UpdateLogConfirmationOverlay from '../../../../overlays/workout/workout-update/UpdateLogConfirmationOverlay';
 
 interface WorkoutUpdateUIProps {
+  /** Reference to the ScrollView containing workout data. */
   scrollViewRef: RefObject<ScrollView | null>;
+  /** The title of the workout being updated. */
   workoutTitle: string;
+  /** Function to update the workout title. */
   setWorkoutTitle: (text: string) => void;
+  /** The current mode of the workout update process. */
   mode: Mode;
 }
 
 const BOTTOM_APPBAR_HEIGHT = 80;
 
 /**
- * WorkoutUpdateUI component is the UI representation of the workout update
- * screen. It includes a scrollable view for workout data, a title input field,
- * and overlays for confirming updates or cancellations.
- * It handles keyboard avoidance and safe area insets for a better user
- * experience on mobile devices.
+ * Renders the UI for updating a workout log, including the workout title input,
+ * workout data display, and overlays for confirming cancellation or saving updates.
  *
- * @param {WorkoutUpdateUIProps} props - The props for the WorkoutUpdateUI
- * component.
- * @returns {JSX.Element} The rendered WorkoutUpdateUI component.
+ * @param {WorkoutUpdateUIProps} props - Component props.
  */
 export default function WorkoutUpdateUI({
   scrollViewRef,

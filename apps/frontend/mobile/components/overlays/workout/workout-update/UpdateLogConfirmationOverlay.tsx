@@ -14,9 +14,8 @@ import ConfirmationDialog from '../../../common/feedback/ConfirmationDialog';
 import { updateWorkoutLog } from '../../../../services/workoutsService';
 
 /**
- * UpdateLogConfirmationOverlay component is a confirmation dialog that appears
- * when the user attempts to save updates to a workout log. It handles the update
- * process and updates the state accordingly.
+ * Displays a confirmation dialog for updating a workout log. This component
+ * handles the update process and updates the state accordingly.
  */
 export default function UpdateLogConfirmationOverlay() {
   // --- UI Hooks ---

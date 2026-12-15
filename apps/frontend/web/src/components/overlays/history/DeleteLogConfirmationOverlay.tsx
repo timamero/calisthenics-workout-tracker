@@ -8,9 +8,8 @@ import ConfirmationOverlay from '../../common/feedback/ConfirmationOverlay';
 import { deleteWorkoutLog } from '../../../services/workoutsService';
 
 /**
- * DeleteLogConfirmationOverlay component is a confirmation dialog that appears
- * when the user attempts to delete a workout log. It handles the deletion
- * process and updates the state accordingly.
+ * Renders a confirmation overlay for deleting a workout log. This component
+ * manages the deletion process and updates the state accordingly.
  */
 export default function DeleteLogConfirmationOverlay() {
   // --- State Management ---

@@ -5,9 +5,8 @@ import { useNavigation } from '@react-navigation/native';
 import ConfirmationDialog from '../../../common/feedback/ConfirmationDialog';
 
 /**
- * CancelUpdateLogConfirmationOverlay component is a confirmation dialog that appears
- * when the user attempts to cancel updating a workout log. It handles the cancellation
- * process and updates the state accordingly.
+ * Displays a confirmation dialog when the user attempts to cancel an update to a workout log.
+ * This component handles the cancellation process and resets the workout update state.
  */
 export default function CancelUpdateLogConfirmationOverlay() {
   // --- UI Hooks ---
