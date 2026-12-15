@@ -26,14 +26,13 @@ export default function UpdateLogConfirmationOverlay() {
   const setMode = useWorkoutDraftStore((state) => state.setMode);
 
   // --- Context ---
-  const workoutLogDetail = useWorkoutLogDetailContextMobile().workout;
   const workoutOverlayHandlers =
     useWorkoutContextMobile().mobileOverlayHandlers;
   const setDetailWorkout = useWorkoutLogDetailContextMobile().setWorkout;
 
   // --- Error Handling ---
-  if (!workoutLogDetail) {
-    console.error('Error: Workout log not found');
+  if (!workoutToSave) {
+    console.error('Error: Cannot find log');
     return null;
   }
   if (!workoutOverlayHandlers) {
@@ -50,7 +49,6 @@ export default function UpdateLogConfirmationOverlay() {
   }
 
   // --- Variables ---
-  const workoutLogId = workoutLogDetail.id;
   const isUpdateLogOverlayVisible =
     workoutOverlayHandlers.isUpdateLogOverlayVisible;
   const setIsUpdateLogOverlayVisible =
@@ -75,7 +73,7 @@ export default function UpdateLogConfirmationOverlay() {
       } else {
         console.error(
           'Workout update request failed to delete log with ID: ',
-          workoutLogId,
+          // workoutLogId,
         );
       }
     } catch (e) {

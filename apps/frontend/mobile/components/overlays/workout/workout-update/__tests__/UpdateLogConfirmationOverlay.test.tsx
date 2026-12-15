@@ -51,7 +51,7 @@ let setIsUpdateLogOverlayVisibleSpy: NonNullable<
   WorkoutContextType['mobileOverlayHandlers']
 >['setIsUpdateLogOverlayVisible'];
 let setWorkoutSpy: WorkoutLogDetailContextType['setWorkout'];
-let workoutToSave: WorkoutLogResponse;
+let workoutToSave: WorkoutLogResponse | null;
 let updateWorkoutSpy: WorkoutLibrarySlice['updateWorkout'];
 let session: { access_token: string } | null;
 let setModeSpy: WorkoutDraftSlice['setMode'];
@@ -76,7 +76,6 @@ describe('UpdateLogConfirmationOverlay', () => {
     });
 
     mockUseWorkoutLogDetailContextMobile.mockReturnValue({
-      // workout: sampleWorkoutLogs[0],
       setWorkout: setWorkoutSpy,
     });
 
@@ -134,6 +133,17 @@ describe('UpdateLogConfirmationOverlay', () => {
       expect(setModeSpy).toHaveBeenCalledWith('read');
       expect(mockReplace).toHaveBeenCalledWith('WorkoutDetails');
     });
+  });
+
+  it('logs an error and does not render overlay if workoutToSave is null', async () => {
+    const consoleErrorSpy = jest
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    workoutToSave = null;
+
+    render(<UpdateLogConfirmationOverlay />);
+
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error: Cannot find log');
   });
 
   it('logs an error and does not update state when the API call fails', async () => {
