@@ -1,7 +1,4 @@
-import {
-  useWorkoutContextMobile,
-  useWorkoutLogDetailContextMobile,
-} from '@cwt/hooks';
+import { useWorkoutContextMobile } from '@cwt/hooks';
 import { useWorkoutDraftStore } from '@cwt/state/stores';
 import { useNavigation } from '@react-navigation/native';
 
