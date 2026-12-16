@@ -12,6 +12,10 @@ import type { CustomTheme } from '../../../../../theme';
 import CustomButton from '../../../../common/buttons/CustomButton';
 import WorkoutLogUI from './WorkoutLogUI';
 
+/**
+ * Manages the state and behavior of the Workout Log screen, including navigation,
+ * workout title management, and handling of cancel/save actions.
+ */
 export default function WorkoutLog() {
   const theme = useTheme() as CustomTheme;
   const navigation = useNavigation<any>();

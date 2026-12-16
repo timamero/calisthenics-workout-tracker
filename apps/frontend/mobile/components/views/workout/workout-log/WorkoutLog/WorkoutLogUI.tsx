@@ -19,14 +19,24 @@ import TextInputWithEdit from '../../../../common/forms/TextInputWithEdit';
 import BottomAppBar from '../../../../features/workout/BottomAppBar';
 
 interface WorkoutLogUIProps {
+  /** Reference to the ScrollView containing workout data. */
   scrollViewRef: RefObject<ScrollView | null>;
+  /** The title of the workout being logged. */
   workoutTitle: string;
+  /** Function to update the workout title. */
   setWorkoutTitle: (text: string) => void;
+  /** The current mode of the workout log process. */
   mode: Mode;
 }
 
 const BOTTOM_APPBAR_HEIGHT = 80;
 
+/**
+ * Renders the UI for the Workout Log screen, including the workout title input,
+ * workout data, and overlays.
+ *
+ * @param {WorkoutLogUIProps} props - Component props.
+ */
 export default function WorkoutLogUI({
   scrollViewRef,
   workoutTitle,
