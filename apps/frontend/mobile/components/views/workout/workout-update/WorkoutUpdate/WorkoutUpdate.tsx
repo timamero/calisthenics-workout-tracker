@@ -10,8 +10,8 @@ import {
   useWorkoutLogDetailContextMobile,
 } from '@cwt/hooks';
 
-import WorkoutDraftContext from '../../../../../contexts/WorkoutDraftContext';
 import type { CustomTheme } from '../../../../../theme';
+import WorkoutDraftContext from '../../../../../contexts/WorkoutDraftContext';
 import CustomButton from '../../../../common/buttons/CustomButton';
 import WorkoutUpdateUI from './WorkoutUpdateUI';
 
@@ -22,8 +22,26 @@ import WorkoutUpdateUI from './WorkoutUpdateUI';
  * updates.
  */
 export default function WorkoutUpdate() {
+  // --- Theme and Navigation ---
   const theme = useTheme() as CustomTheme;
   const navigation = useNavigation<any>();
+
+  // --- State Management ---
+  const initializeUpdatedWorkoutSave = useWorkoutDraftStore(
+    (state) => state.initializeUpdatedWorkoutToSave,
+  );
+  const workoutTitle = useWorkoutDraftStore((state) => state.workoutTitle);
+  const setWorkoutTitle = useWorkoutDraftStore(
+    (state) => state.setWorkoutTitle,
+  );
+  const mode = useWorkoutDraftStore((state) => state.mode) as Mode;
+
+  // --- Context ---
+  const workoutDataScrollViewRef =
+    useContext(WorkoutDraftContext)?.workoutDataScrollViewRef!;
+
+  const workoutLogDetail = useWorkoutLogDetailContextMobile()
+    .workout as WorkoutLogResponse;
 
   const setIsCancelUpdateLogOverlayVisible =
     useWorkoutContextMobile().mobileOverlayHandlers
@@ -32,22 +50,7 @@ export default function WorkoutUpdate() {
     useWorkoutContextMobile().mobileOverlayHandlers
       .setIsUpdateLogOverlayVisible;
 
-  const workoutLogDetail = useWorkoutLogDetailContextMobile()
-    .workout as WorkoutLogResponse;
-
-  const workoutDataScrollViewRef =
-    useContext(WorkoutDraftContext)?.workoutDataScrollViewRef!;
-
-  const initializeUpdatedWorkoutSave = useWorkoutDraftStore(
-    (state) => state.initializeUpdatedWorkoutToSave,
-  );
-  const workoutTitle = useWorkoutDraftStore((state) => state.workoutTitle);
-  const setWorkoutTitle = useWorkoutDraftStore(
-    (state) => state.setWorkoutTitle,
-  );
-
-  const mode = useWorkoutDraftStore((state) => state.mode) as Mode;
-
+  // --- Handlers ---
   const handleSavePress = useCallback(() => {
     initializeUpdatedWorkoutSave(workoutLogDetail);
     setIsUpdateLogOverlayVisible(true);
@@ -57,6 +60,7 @@ export default function WorkoutUpdate() {
     workoutLogDetail,
   ]);
 
+  // --- Navigation Options ---
   useEffect(() => {
     navigation.setOptions({
       headerLeft: () => (
@@ -86,6 +90,7 @@ export default function WorkoutUpdate() {
     setIsUpdateLogOverlayVisible,
   ]);
 
+  // --- Back Button Handling ---
   useEffect(() => {
     const onBackPress = () => {
       setIsCancelUpdateLogOverlayVisible(true);

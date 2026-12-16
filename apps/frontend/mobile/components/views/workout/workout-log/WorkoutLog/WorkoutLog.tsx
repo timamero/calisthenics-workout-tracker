@@ -7,8 +7,8 @@ import type { Mode } from '@cwt/schema/workouts';
 import { useWorkoutDraftStore } from '@cwt/state/stores';
 import { useWorkoutContextMobile } from '@cwt/hooks';
 
-import WorkoutDraftContext from '../../../../../contexts/WorkoutDraftContext';
 import type { CustomTheme } from '../../../../../theme';
+import WorkoutDraftContext from '../../../../../contexts/WorkoutDraftContext';
 import CustomButton from '../../../../common/buttons/CustomButton';
 import WorkoutLogUI from './WorkoutLogUI';
 
@@ -17,8 +17,20 @@ import WorkoutLogUI from './WorkoutLogUI';
  * workout title management, and handling of cancel/save actions.
  */
 export default function WorkoutLog() {
+  // --- Theme and Navigation ---
   const theme = useTheme() as CustomTheme;
   const navigation = useNavigation<any>();
+
+  // --- State Management ---
+  const mode = useWorkoutDraftStore((state) => state.mode) as Mode;
+  const workoutTitle = useWorkoutDraftStore((state) => state.workoutTitle);
+  const setWorkoutTitle = useWorkoutDraftStore(
+    (state) => state.setWorkoutTitle,
+  );
+
+  // --- Context ---
+  const workoutDataScrollViewRef =
+    useContext(WorkoutDraftContext)?.workoutDataScrollViewRef!;
 
   const setIsCancelWorkoutDialogVisible =
     useWorkoutContextMobile().mobileOverlayHandlers
@@ -27,16 +39,7 @@ export default function WorkoutLog() {
     useWorkoutContextMobile().mobileOverlayHandlers
       .setIsSaveWorkoutDialogVisible!;
 
-  const workoutDataScrollViewRef =
-    useContext(WorkoutDraftContext)?.workoutDataScrollViewRef!;
-
-  const workoutTitle = useWorkoutDraftStore((state) => state.workoutTitle);
-  const setWorkoutTitle = useWorkoutDraftStore(
-    (state) => state.setWorkoutTitle,
-  );
-
-  const mode = useWorkoutDraftStore((state) => state.mode) as Mode;
-
+  // --- Navigation Options ---
   useEffect(() => {
     navigation.setOptions({
       headerLeft: () => (
@@ -68,6 +71,7 @@ export default function WorkoutLog() {
     setIsSaveWorkoutDialogVisible,
   ]);
 
+  // --- Back Button Handling ---
   useEffect(() => {
     const onBackPress = () => {
       setIsCancelWorkoutDialogVisible(true);
