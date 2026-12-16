@@ -143,7 +143,11 @@ describe('UpdateLogConfirmationOverlay', () => {
 
     render(<UpdateLogConfirmationOverlay />);
 
-    expect(consoleErrorSpy).toHaveBeenCalledWith('Error: Cannot find log');
+    fireEvent.press(screen.getByText(/^Save$/, { exact: true }));
+
+    await waitFor(() => {
+      expect(consoleErrorSpy).toHaveBeenCalledWith('Error: Cannot find log');
+    });
   });
 
   it('logs an error and does not update state when the API call fails', async () => {
@@ -188,7 +192,7 @@ describe('UpdateLogConfirmationOverlay', () => {
     fireEvent.press(screen.getByText(/^Save$/, { exact: true }));
 
     await waitFor(() => {
-      expect(consoleErrorSpy).toHaveBeenCalledWith('Session not found');
+      expect(consoleErrorSpy).toHaveBeenCalledWith('Error: Session not found');
     });
 
     expect(updateWorkoutLogSpy).not.toHaveBeenCalled();

@@ -35,10 +35,6 @@ export default function UpdateLogConfirmationOverlay() {
   const setDetailWorkout = useWorkoutLogDetailContextMobile().setWorkout;
 
   // --- Error Handling ---
-  if (!workoutToSave) {
-    console.error('Error: Cannot find log');
-    return null;
-  }
   if (!workoutOverlayHandlers) {
     console.error(
       'Error: useWorkoutContextMobile().mobileOverlayHandlers is null',
@@ -60,8 +56,13 @@ export default function UpdateLogConfirmationOverlay() {
 
   // --- Handlers ---
   const handleUpdateLogPress = async () => {
+    if (!workoutToSave) {
+      console.error('Error: Cannot find log');
+      return;
+    }
+
     if (!supabaseSession) {
-      console.error('Session not found');
+      console.error('Error: Session not found');
       return;
     }
 
