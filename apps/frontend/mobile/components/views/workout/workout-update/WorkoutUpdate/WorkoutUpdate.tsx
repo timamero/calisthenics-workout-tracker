@@ -61,34 +61,36 @@ export default function WorkoutUpdate() {
   ]);
 
   // --- Navigation Options ---
+  const headerLeft = useCallback(() => {
+    return (
+      <CustomButton
+        mode="text"
+        onPress={() => setIsCancelUpdateLogOverlayVisible(true)}
+        style={{
+          marginRight: 24,
+        }}
+        textColor={theme.colors.onBackground}
+      >
+        Cancel
+      </CustomButton>
+    );
+  }, [setIsCancelUpdateLogOverlayVisible, theme.colors.onBackground]);
+
+  const headerRight = useCallback(() => {
+    return (
+      <CustomButton mode="contained" onPress={() => handleSavePress()}>
+        Save
+      </CustomButton>
+    );
+  }, [handleSavePress]);
+
   useEffect(() => {
     navigation.setOptions({
-      headerLeft: () => (
-        <CustomButton
-          mode="text"
-          onPress={() => setIsUpdateLogOverlayVisible(true)}
-          style={{
-            marginRight: 24,
-          }}
-          textColor={theme.colors.onBackground}
-        >
-          Cancel
-        </CustomButton>
-      ),
-      headerRight: () => (
-        <CustomButton mode="contained" onPress={() => handleSavePress()}>
-          Save
-        </CustomButton>
-      ),
+      headerLeft: headerLeft,
+      headerRight: headerRight,
       headerTitle: () => null,
     });
-  }, [
-    navigation,
-    theme.colors.onBackground,
-    setIsCancelUpdateLogOverlayVisible,
-    handleSavePress,
-    setIsUpdateLogOverlayVisible,
-  ]);
+  }, [navigation, headerLeft, headerRight]);
 
   // --- Back Button Handling ---
   useEffect(() => {

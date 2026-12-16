@@ -1,4 +1,4 @@
-import { useEffect, useContext } from 'react';
+import { useCallback, useEffect, useContext } from 'react';
 import { BackHandler } from 'react-native';
 import { useTheme } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
@@ -40,36 +40,41 @@ export default function WorkoutLog() {
       .setIsSaveWorkoutDialogVisible!;
 
   // --- Navigation Options ---
+  const headerLeft = useCallback(
+    () => (
+      <CustomButton
+        mode="text"
+        onPress={() => setIsCancelWorkoutDialogVisible(true)}
+        style={{
+          marginRight: 24,
+        }}
+        textColor={theme.colors.onBackground}
+      >
+        Cancel
+      </CustomButton>
+    ),
+    [setIsCancelWorkoutDialogVisible, theme.colors.onBackground],
+  );
+
+  const headerRight = useCallback(
+    () => (
+      <CustomButton
+        mode="contained"
+        onPress={() => setIsSaveWorkoutDialogVisible(true)}
+      >
+        Finish
+      </CustomButton>
+    ),
+    [setIsSaveWorkoutDialogVisible],
+  );
+
   useEffect(() => {
     navigation.setOptions({
-      headerLeft: () => (
-        <CustomButton
-          mode="text"
-          onPress={() => setIsCancelWorkoutDialogVisible(true)}
-          style={{
-            marginRight: 24,
-          }}
-          textColor={theme.colors.onBackground}
-        >
-          Cancel
-        </CustomButton>
-      ),
-      headerRight: () => (
-        <CustomButton
-          mode="contained"
-          onPress={() => setIsSaveWorkoutDialogVisible(true)}
-        >
-          Finish
-        </CustomButton>
-      ),
+      headerLeft,
+      headerRight,
       headerTitle: () => null,
     });
-  }, [
-    navigation,
-    theme.colors.onBackground,
-    setIsCancelWorkoutDialogVisible,
-    setIsSaveWorkoutDialogVisible,
-  ]);
+  }, [navigation, headerLeft, headerRight]);
 
   // --- Back Button Handling ---
   useEffect(() => {
