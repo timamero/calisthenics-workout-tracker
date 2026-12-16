@@ -9,11 +9,10 @@ import {
   useWorkoutStopwatchStore,
 } from '@cwt/state/stores';
 
+import { BOTTOM_APPBAR_HEIGHT } from '../../constants/workout';
 import WorkoutDraftContext from '../../../contexts/WorkoutDraftContext';
 import AddWorkoutItemButtons from './AddWorkoutItemButtons';
 import type { CustomTheme } from '../../../theme';
-
-const BOTTOM_APPBAR_HEIGHT = 80;
 
 export default function BottomAppBar() {
   const { bottom } = useSafeAreaInsets();

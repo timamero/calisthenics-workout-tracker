@@ -13,6 +13,7 @@ import type { Mode } from '@cwt/schema/workouts';
 
 import type { CustomTheme } from '../../../../../theme';
 
+import { BOTTOM_APPBAR_HEIGHT } from '../../../../constants/workout';
 import WorkoutData from '../../../../features/workout/WorkoutData';
 import WorkoutOverlays from '../../../../overlays/workout/workout-log/WorkoutOverlays';
 import TextInputWithEdit from '../../../../common/forms/TextInputWithEdit';
@@ -29,8 +30,6 @@ interface WorkoutUpdateUIProps {
   /** The current mode of the workout update process. */
   mode: Mode;
 }
-
-const BOTTOM_APPBAR_HEIGHT = 80;
 
 /**
  * Renders the UI for updating a workout log, including the workout title input,
