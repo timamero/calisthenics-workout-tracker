@@ -5,6 +5,7 @@ import {
   Platform,
   ScrollView,
   ImageBackground,
+  StyleSheet,
 } from 'react-native';
 import { useTheme } from 'react-native-paper';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -44,35 +45,26 @@ export default function WorkoutLogUI({
 }: WorkoutLogUIProps) {
   const theme = useTheme() as CustomTheme;
   const { bottom } = useSafeAreaInsets();
+  const styles = createStyles(theme, bottom, BOTTOM_APPBAR_HEIGHT);
 
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: theme.colors.background,
-      }}
-    >
+    <View style={styles.container}>
       <ImageBackground
         source={require('../../../../../assets/grid.png')}
         imageStyle={{ opacity: mode === 'build' || mode === 'edit' ? 1 : 0 }}
-        style={{
-          flex: 1,
-        }}
+        style={styles.imageBackground}
         resizeMode="repeat"
       >
         <KeyboardAvoidingView
-          style={{ flex: 1 }}
+          style={styles.keyboardAvoidingView}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <ScrollView
             keyboardShouldPersistTaps="handled"
-            style={{
-              marginBottom: BOTTOM_APPBAR_HEIGHT + bottom,
-              flexGrow: 1,
-            }}
+            style={styles.scrollView}
             ref={scrollViewRef}
           >
-            <View style={{ marginTop: 8 }}>
+            <View style={styles.titleContainer}>
               <TextInputWithEdit
                 initialValue={workoutTitle}
                 onSave={setWorkoutTitle}
@@ -91,3 +83,28 @@ export default function WorkoutLogUI({
     </View>
   );
 }
+
+const createStyles = (
+  theme: CustomTheme,
+  bottomInset: number,
+  bottomAppBarHeight: number,
+) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
+    imageBackground: {
+      flex: 1,
+    },
+    keyboardAvoidingView: {
+      flex: 1,
+    },
+    scrollView: {
+      flexGrow: 1,
+      marginBottom: bottomAppBarHeight + bottomInset,
+    },
+    titleContainer: {
+      marginTop: 8,
+    },
+  });
