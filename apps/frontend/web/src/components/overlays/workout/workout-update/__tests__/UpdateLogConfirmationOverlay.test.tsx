@@ -10,45 +10,11 @@ import { linkOptions, type NavigateFn } from '@tanstack/react-router';
 import { sampleWorkoutLogs } from '@cwt/mocks';
 import type { WorkoutLibrarySlice, WorkoutDraftSlice } from '@cwt/state/stores';
 import type { WorkoutLogResponse } from '@cwt/schema/workouts';
+import type { WorkoutLogDetailContextType } from '@cwt/context';
 
+import makeWebHandlers from '../../../../../utils/webOverlayHandlers';
 import UpdateLogConfirmationOverlay from '../UpdateLogConfirmationOverlay';
 import * as workoutsService from '../../../../../services/workoutsService';
-import type {
-  WorkoutContextType,
-  WorkoutLogDetailContextType,
-} from '@cwt/context';
-import type { UseDisclosureHandlers } from '@mantine/hooks';
-
-// Typed factory to satisfy full webOverlayHandlers shape while tests override only needed fields.
-type WebHandlers = NonNullable<WorkoutContextType['webOverlayHandlers']>;
-const makeDisclosure = (): UseDisclosureHandlers => ({
-  open: vi.fn(),
-  close: vi.fn(),
-  toggle: vi.fn(),
-});
-const makeWebHandlers = (
-  overrides: Partial<WebHandlers> = {},
-): WebHandlers => ({
-  cancelUpdateLogOverlayOpened: false,
-  cancelUpdateLogOverlayHandler: makeDisclosure(),
-  updateLogOverlayOpened: false,
-  updateLogOverlayHandler: makeDisclosure(),
-  deleteLogOverlayOpened: false,
-  deleteLogOverlayHandler: makeDisclosure(),
-  deleteRootItemOverlayOpened: false,
-  deleteRootItemOverlayHandler: makeDisclosure(),
-  deleteNestedItemOverlayOpened: false,
-  deleteNestedItemOverlayHandler: makeDisclosure(),
-  deleteSetOverlayOpened: false,
-  deleteSetOverlayHandler: makeDisclosure(),
-  deleteSetInSupersetOverlayOpened: false,
-  deleteSetInSupersetOverlayHandler: makeDisclosure(),
-  saveOverlayOpened: false,
-  saveOverlayHandler: makeDisclosure(),
-  cancelOverlayOpened: false,
-  cancelOverlayHandler: makeDisclosure(),
-  ...overrides,
-});
 
 vi.mock('@cwt/hooks', () => ({
   useWorkoutContextWeb: vi.fn(),
