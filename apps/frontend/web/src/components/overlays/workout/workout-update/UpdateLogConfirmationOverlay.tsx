@@ -26,19 +26,19 @@ export default function UpdateLogConfirmationOverlay() {
     (state) => state.workoutToSave,
   ) as WorkoutLogResponse;
   const setMode = useWorkoutDraftStore((state) => state.setMode);
-  const workoutLogDetail = useWorkoutLogDetailContextWeb().workout;
-  const setWorkoutLogDetail = useWorkoutLogDetailContextWeb().setWorkout;
 
+  // --- Navigation ---
   const historyLinkOptions = linkOptions({
     to: '/dashboard/history',
   });
-  // --- Hooks ---
   const navigate = useNavigate();
 
   // --- Context ---
   const workoutOverlayHandlers = useWorkoutContextWeb().webOverlayHandlers;
   const workoutLogDetailOverlayHandlers =
     useWorkoutLogDetailContextWeb().webOverlayHandlers;
+  const workoutLogDetail = useWorkoutLogDetailContextWeb().workout;
+  const setWorkoutLogDetail = useWorkoutLogDetailContextWeb().setWorkout;
 
   // --- Error Handling ---
   if (!workoutLogDetail) {

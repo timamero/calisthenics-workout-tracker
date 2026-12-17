@@ -19,10 +19,10 @@ export default function CancelUpdateLogConfirmationOverlay() {
     (state) => state.resetWorkoutUpdate,
   );
 
+  // --- Navigation ---
   const historyLinkOptions = linkOptions({
     to: '/dashboard/history',
   });
-  // --- Hooks ---
   const navigate = useNavigate();
 
   // --- Context ---
