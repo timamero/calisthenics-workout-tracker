@@ -37,7 +37,7 @@ export default function WorkoutUpdateLayout() {
 
   const handleSaveClick = () => {
     initializeUpdatedWorkoutSave(workoutLogDetail);
-    saveOverlayHandler!.open();
+    saveOverlayHandler.open();
   };
 
   return (
@@ -67,7 +67,7 @@ export default function WorkoutUpdateLayout() {
             variant="outline"
             size="md"
             radius="md"
-            onClick={() => cancelOverlayHandler!.open()}
+            onClick={() => cancelOverlayHandler.open()}
           >
             Cancel
           </Button>
