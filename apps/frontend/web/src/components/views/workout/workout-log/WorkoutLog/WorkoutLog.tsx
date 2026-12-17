@@ -6,6 +6,11 @@ import WorkoutData from '../../../../features/workout/WorkoutData';
 import WorkoutOverlays from '../../../../overlays/workout/workout-log/WorkoutOverlays';
 import { TextInputWithEdit } from '../../../../common/forms/TextInputWithEdit';
 
+/**
+ * Manages and renders the workout log view, including the workout title and
+ * data. It handles different modes (edit, build, log, read) and displays the
+ * appropriate UI components based on the current mode.
+ */
 export default function WorkoutLog() {
   const mode = useWorkoutDraftStore((state) => state.mode);
   const workoutTitle = useWorkoutDraftStore((state) => state.workoutTitle);
@@ -80,18 +85,13 @@ export default function WorkoutLog() {
                 WebkitMaskComposite: 'source-in',
               }}
             />
-            {/* <Stack gap="xl" align="center" w="100%"> */}
             <WorkoutData />
-            {/* </Stack> */}
           </Stack>
         ) : (
-          // <Stack gap="xl" align="center" w="100%">
           <WorkoutData />
-          // </Stack>
         )}
       </Stack>
       <WorkoutOverlays />
-      {/* </Stack> */}
     </Container>
   );
 }
