@@ -110,9 +110,6 @@ describe('UpdateLogConfirmationOverlay', async () => {
       const mockState = {
         workoutToSave: workoutToSave,
         setMode: setModeSpy,
-        setExerciseIDToMod: vi.fn(),
-        setSupersetIDToMod: vi.fn(),
-        setSectionIDToMod: vi.fn(),
       };
       if (typeof selector === 'function') {
         return selector(mockState);

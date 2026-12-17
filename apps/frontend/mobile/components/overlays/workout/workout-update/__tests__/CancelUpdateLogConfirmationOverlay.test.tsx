@@ -44,12 +44,6 @@ let setModeSpy: WorkoutDraftSlice['setMode'];
 let resetWorkoutUpdateSpy: WorkoutDraftSlice['resetWorkoutUpdate'];
 
 describe('CancelUpdateLogConfirmationOverlay', () => {
-  isCancelUpdateLogOverlayVisible = true;
-  setIsCancelUpdateLogOverlayVisibleSpy = jest.fn();
-  updateWorkoutSpy = jest.fn();
-  setModeSpy = jest.fn();
-  resetWorkoutUpdateSpy = jest.fn();
-
   beforeEach(() => {
     jest.clearAllMocks();
 

@@ -155,6 +155,7 @@ describe('CancelUpdateLogConfirmationOverlay', async () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
+
   it('renders when cancelUpdateLogOverlayOpened is true', () => {
     render(<CancelUpdateLogConfirmationOverlay />);
 
@@ -194,6 +195,7 @@ describe('CancelUpdateLogConfirmationOverlay', async () => {
       );
     });
   });
+
   it('on Keep editing click, cancelLogUpdateOverlay is not rendered', async () => {
     render(<CancelUpdateLogConfirmationOverlay />);
 
@@ -205,6 +207,7 @@ describe('CancelUpdateLogConfirmationOverlay', async () => {
       expect(navigateSpy).not.toHaveBeenCalled();
     });
   });
+
   it('on Discard changes click, workout is not updated', async () => {
     const updateWorkoutLogSpy = vi.spyOn(workoutsService, 'updateWorkoutLog');
 

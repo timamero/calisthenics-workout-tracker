@@ -11,7 +11,6 @@ import DeleteLogConfirmationOverlay from '../DeleteLogConfirmationOverlay';
 import * as workoutsService from '../../../../services/workoutsService';
 
 // ---- Mocks for React Navigation and Context Hooks --//
-// const mockNavigate = jest.fn();
 const mockReplace = jest.fn();
 const mockUseWorkoutContextMobile = jest.fn();
 const mockUseWorkoutLogDetailContextMobile = jest.fn();
@@ -41,21 +40,26 @@ jest.mock('@cwt/state/stores', () => ({
     mockUseWorkoutDraftStore(selector),
 }));
 
-describe('DeleteConfirmationOverlay', () => {
-  let isDeleteOverlayOpened = true;
-  let setIsDeleteLogOverlayVisibleSpy = jest.fn();
-  let setWorkoutSpy = jest.fn();
-  let deleteWorkoutSpy = jest.fn();
-  let session: { access_token: string } | null;
-  let deleteWorkoutLogSpy: jest.SpyInstance;
-  let resetWorkoutSpy = jest.fn();
+let isDeleteOverlayOpened = true;
+let setIsDeleteLogOverlayVisibleSpy = jest.fn();
+let setWorkoutSpy = jest.fn();
+let deleteWorkoutSpy = jest.fn();
+let session: { access_token: string } | null;
+let deleteWorkoutLogSpy: jest.SpyInstance;
+let resetWorkoutSpy = jest.fn();
 
+describe('DeleteConfirmationOverlay', () => {
   beforeEach(() => {
     jest.clearAllMocks();
 
     isDeleteOverlayOpened = true;
-    session = { access_token: 'test-token' };
+    setIsDeleteLogOverlayVisibleSpy = jest.fn();
+    setWorkoutSpy = jest.fn();
     deleteWorkoutSpy = jest.fn();
+    session = {
+      access_token: 'test-token',
+    };
+    resetWorkoutSpy = jest.fn();
 
     mockUseWorkoutContextMobile.mockReturnValue({
       mobileOverlayHandlers: {
