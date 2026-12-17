@@ -10,7 +10,7 @@ export const StatusSchema = z.enum(constants.status);
 export const TrackingTypeSchema = z.enum(constants.tracking_type);
 export const ModeSchema = z.enum([
   'build',
-  'update-edit',
+  // 'update-edit',  // This mode is not currently used in the application, but it may be useful for future features.
   'edit',
   'log',
   'read',
