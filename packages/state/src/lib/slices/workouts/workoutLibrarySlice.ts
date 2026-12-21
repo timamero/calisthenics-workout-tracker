@@ -29,6 +29,7 @@ export interface WorkoutLibrarySlice {
     mode: Mode,
   ) => void;
   deleteWorkout: (workoutId: number) => void;
+  updateWorkout: (updatedLog: WorkoutLogResponse) => void;
   completeWorkout: (
     workout: WorkoutBuildResponse | WorkoutLogResponse,
     mode: Mode,
@@ -90,6 +91,21 @@ export const createWorkoutLibrarySlice: StateCreator<
       state.displayedWorkoutLogs = state.displayedWorkoutLogs.filter(
         (item) => item.id !== workoutId,
       );
+    }),
+  updateWorkout: (updatedLog) =>
+    set((state) => {
+      state.masterWorkoutLogs = state.masterWorkoutLogs.map((log) => {
+        if (updatedLog.id === log.id) {
+          return updatedLog;
+        }
+        return log;
+      });
+      state.displayedWorkoutLogs = state.displayedWorkoutLogs.map((log) => {
+        if (updatedLog.id === log.id) {
+          return updatedLog;
+        }
+        return log;
+      });
     }),
   completeWorkout: (workout, mode) => {
     get().addWorkout(workout, mode);
