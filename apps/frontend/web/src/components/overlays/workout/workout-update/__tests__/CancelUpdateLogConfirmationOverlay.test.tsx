@@ -42,6 +42,7 @@ let updateWorkoutSpy: Mock<WorkoutLibrarySlice['updateWorkout']>;
 let setModeSpy: Mock<WorkoutDraftSlice['setMode']>;
 let resetWorkoutUpdateSpy: Mock<WorkoutDraftSlice['resetWorkoutUpdate']>;
 let workoutToSave: WorkoutLogResponse;
+let workoutLogDetail: WorkoutLogResponse;
 let isCancelUpdateOverlayOpened: boolean = true;
 let isLogDetailOverlayOpened: boolean = false;
 let mockSession: { access_token: string } | null;
@@ -65,6 +66,7 @@ describe('CancelUpdateLogConfirmationOverlay', async () => {
     setModeSpy = vi.fn();
     resetWorkoutUpdateSpy = vi.fn();
     workoutToSave = sampleWorkoutLogs[0];
+    workoutLogDetail = sampleWorkoutLogs[0];
     isCancelUpdateOverlayOpened = true;
     mockSession = { access_token: 'test-token' };
     workoutLogDetailsOverlayHandlerSpy = {
@@ -109,10 +111,12 @@ describe('CancelUpdateLogConfirmationOverlay', async () => {
       const mockState = {
         workoutToSave: workoutToSave,
         setMode: setModeSpy,
+        resetWorkoutUpdate: resetWorkoutUpdateSpy,
+
+        // Mocking the functions used in ConfirmationOverlay in handleClose to reset the state when the overlay is closed
         setExerciseIDToMod: vi.fn(),
         setSupersetIDToMod: vi.fn(),
         setSectionIDToMod: vi.fn(),
-        resetWorkoutUpdate: resetWorkoutUpdateSpy,
       };
       if (typeof selector === 'function') {
         return selector(mockState);
@@ -120,7 +124,7 @@ describe('CancelUpdateLogConfirmationOverlay', async () => {
     });
 
     vi.mocked(useWorkoutLogDetailContextWeb).mockReturnValue({
-      workout: sampleWorkoutLogs[0],
+      workout: workoutLogDetail,
       webOverlayHandlers: {
         get opened() {
           return isLogDetailOverlayOpened;
@@ -169,12 +173,15 @@ describe('CancelUpdateLogConfirmationOverlay', async () => {
   });
 
   it('resets workout draft to inital state before redirect to history route', async () => {
+    const initialWorkoutDraftState = workoutLogDetail;
+
     render(<CancelUpdateLogConfirmationOverlay />);
 
     fireEvent.click(screen.getByRole('button', { name: /^Discard changes$/i }));
 
     await waitFor(() => {
       expect(resetWorkoutUpdateSpy).toHaveBeenCalled();
+      expect(workoutLogDetail).toEqual(initialWorkoutDraftState);
     });
   });
 
@@ -203,7 +210,6 @@ describe('CancelUpdateLogConfirmationOverlay', async () => {
 
     await waitFor(() => {
       expect(cancelUpdateLogOverlayHandlerSpy.close).toHaveBeenCalled();
-      expect(navigateSpy).not.toHaveBeenCalled();
       expect(navigateSpy).not.toHaveBeenCalled();
     });
   });

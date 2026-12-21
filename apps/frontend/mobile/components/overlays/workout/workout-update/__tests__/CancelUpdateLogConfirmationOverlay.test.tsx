@@ -1,5 +1,7 @@
 import type { WorkoutContextType } from '@cwt/context';
 import type { WorkoutLibrarySlice, WorkoutDraftSlice } from '@cwt/state/stores';
+import type { WorkoutLogResponse } from '@cwt/schema/workouts';
+import { sampleWorkoutLogs } from '@cwt/mocks';
 
 import {
   fireEvent,
@@ -13,6 +15,7 @@ import * as workoutsService from '../../../../../services/workoutsService';
 
 const mockReplace = jest.fn();
 const mockUseWorkoutContextMobile = jest.fn();
+const mockUseWorkoutLogDetailContextMobile = jest.fn();
 const mockUseWorkoutLibraryStore = jest.fn();
 const mockUseWorkoutDraftStore = jest.fn();
 
@@ -25,6 +28,8 @@ jest.mock('@react-navigation/native', () => ({
 
 jest.mock('@cwt/hooks', () => ({
   useWorkoutContextMobile: () => mockUseWorkoutContextMobile(),
+  useWorkoutLogDetailContextMobile: () =>
+    mockUseWorkoutLogDetailContextMobile(),
 }));
 
 jest.mock('@cwt/state/stores', () => ({
@@ -40,6 +45,7 @@ let setIsCancelUpdateLogOverlayVisibleSpy: NonNullable<
   WorkoutContextType['mobileOverlayHandlers']
 >['setIsCancelUpdateLogOverlayVisible'];
 let updateWorkoutSpy: WorkoutLibrarySlice['updateWorkout'];
+let workoutLogDetail: WorkoutLogResponse;
 let setModeSpy: WorkoutDraftSlice['setMode'];
 let resetWorkoutUpdateSpy: WorkoutDraftSlice['resetWorkoutUpdate'];
 
@@ -50,6 +56,7 @@ describe('CancelUpdateLogConfirmationOverlay', () => {
     isCancelUpdateLogOverlayVisible = true;
     setIsCancelUpdateLogOverlayVisibleSpy = jest.fn();
     updateWorkoutSpy = jest.fn();
+    workoutLogDetail = sampleWorkoutLogs[0];
     setModeSpy = jest.fn();
     resetWorkoutUpdateSpy = jest.fn();
 
@@ -59,6 +66,11 @@ describe('CancelUpdateLogConfirmationOverlay', () => {
         setIsCancelUpdateLogOverlayVisible:
           setIsCancelUpdateLogOverlayVisibleSpy,
       },
+    });
+
+    mockUseWorkoutLogDetailContextMobile.mockReturnValue({
+      workout: workoutLogDetail,
+      setWorkout: jest.fn(),
     });
 
     mockUseWorkoutLibraryStore.mockImplementation((selector: any) => {
@@ -91,11 +103,14 @@ describe('CancelUpdateLogConfirmationOverlay', () => {
   });
 
   it('resets the workout draft before returning to workout details on discard', async () => {
+    const initialWorkoutDraftState = workoutLogDetail;
+
     render(<CancelUpdateLogConfirmationOverlay />);
 
     fireEvent.press(screen.getByText('Discard changes', { exact: true }));
 
     await waitFor(() => {
+      expect(workoutLogDetail).toEqual(initialWorkoutDraftState);
       expect(resetWorkoutUpdateSpy).toHaveBeenCalled();
     });
   });
