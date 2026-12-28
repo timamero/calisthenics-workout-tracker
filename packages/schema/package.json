@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@mantine/hooks": "^8.3.18",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "prettier": "3.6.2",

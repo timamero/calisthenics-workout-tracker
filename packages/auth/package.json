@@ -15,7 +15,7 @@
     }
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.52.0"
+    "@supabase/supabase-js": "^2.121.0"
   },
   "devDependencies": {
     "typescript": "~5.9.3"

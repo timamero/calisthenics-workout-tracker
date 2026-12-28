@@ -19,7 +19,7 @@
     "@mantine/hooks": "^8.3.18"
   },
   "devDependencies": {
-    "@types/react": "19.0.17",
+    "@types/react": "19.1.17",
     "typescript": "~5.9.3"
   },
   "peerDependencies": {
