@@ -6,9 +6,6 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "backgroundColor": "#F5F5F5",
-    "android": {
-      "edgeToEdgeEnabled": true
-    },
     "owner": "fcamero",
     "extra": {
       "eas": {
