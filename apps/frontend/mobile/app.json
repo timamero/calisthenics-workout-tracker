@@ -4,7 +4,6 @@
     "slug": "cwt-mobile",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "backgroundColor": "#F5F5F5",
     "owner": "fcamero",
     "extra": {
